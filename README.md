@@ -12,7 +12,7 @@ Due to an issue with USB in the mainline kernel, the device appears to hang on t
 Therefore:
 
 - Please flash the build by flashing the built images via fastbootd mode in Android recovery with downstream kernel. Flashing via in Android recovery with mainline kernel may NOT work. Flashing the OTA package in Android recovery with downstream kernel will NOT work, due to lack of some recently required userspace APIs in the kernel.
-- When booting the recovery image built from this device tree, it will NOT enter recovery mode by default. This is because of we want a usable ADB interface at least. To start recovery mode, run the ADB command `adb shell start recovery`.
+- The recovery image built from this device tree starts recovery mode only after ADB is up, so recovery finds USB in the state it wants and does not switch it through `none`. Entering sideload or fastbootd from recovery still reconfigures USB.
 
 ## Additional repositories required to build
 
