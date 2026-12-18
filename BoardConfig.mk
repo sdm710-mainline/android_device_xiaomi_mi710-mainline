@@ -61,6 +61,7 @@ TARGET_KERNEL_CONFIG_EXT := \
 
 # Kernel modules
 BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD := \
+    $(strip $(shell cat $(COMMON_PATH)/modprobe/modules.load.basic)) \
     $(strip $(shell cat $(COMMON_PATH)/modprobe/modules.load.drm)) \
     $(strip $(shell cat $(COMMON_PATH)/modprobe/modules.load.touchscreen))
 BOARD_VENDOR_KERNEL_MODULES_LOAD := \
