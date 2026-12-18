@@ -18,12 +18,14 @@ Therefore:
 
 | Path | Source |
 |------|--------|
-| kernel/mainline/sdm670-mainline | https://github.com/ellyq/sdm710-mainline (branch: `on-stable`) |
+| kernel/mainline/sdm670-mainline | https://github.com/sdm710-mainline/kernel |
 | vendor/xiaomi/sdm710-common | https://wiki.lineageos.org/devices/pyxis/build/variant1/#extract-proprietary-blobs |
 
 ## Patches
 
-Apply the shared patches listed in
-`device/mainline/common/docs/KERNEL_PATCHES.md`.
+The kernel is based on the Android Common Kernel (`android-mainline`),
+so it needs none of the kernel patches in
+`device/mainline/common/docs/KERNEL_PATCHES.md`. The Android platform
+patches listed there still apply.
 
-This includes the `MEMFD_ASHMEM_SHIM` Kconfig edit. There are no device specific patches.
+There are no device specific patches.
