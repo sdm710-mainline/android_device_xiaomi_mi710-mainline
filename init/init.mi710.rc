@@ -17,3 +17,8 @@ on fs
 on late-fs
     # Mount RW partitions which need run fsck
     mount_all --late
+
+# QSEECOM
+on post-fs-data
+    # Secure file system listener of qseecomd
+    mkdir /data/vendor/tzstorage 0770 system system
