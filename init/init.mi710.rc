@@ -8,6 +8,8 @@ import /vendor/etc/init/hw/init.mainline.qcom.rc
 # Kernel module loading
 on post-fs
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules --all=/vendor/etc/modules.load.normal
+    # Only the modem starts: qcom_q6v5_pas (ADSP, CDSP) is blocklisted
+    trigger start_all_remoteproc
 
 # Mount
 on fs
