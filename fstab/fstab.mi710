@@ -6,6 +6,9 @@
 # Boot
 /dev/null /boot emmc defaults defaults
 
+# Bluetooth
+/dev/block/by-name/bluetooth /vendor/bt_firmware vfat ro,shortname=lower,uid=1002,gid=3002,dmask=227,fmask=337,context=u:object_r:firmware_mnt_file:s0 defaults
+
 # Cache
 /dev/block/by-name/cache /cache ext4 nodev,noatime,nosuid,discard check,formattable
 /dev/block/by-name/cache /cache f2fs nodev,noatime,nosuid,discard check,formattable
