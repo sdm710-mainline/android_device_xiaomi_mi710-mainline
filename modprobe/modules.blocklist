@@ -3,3 +3,7 @@ blocklist qcom_q6v5_pas.ko
 
 # This requires /vendor/firmware_mnt to be mounted first, however ueventd loads this earlier than this
 blocklist venus-core.ko
+
+# Wi-Fi: once the WLAN firmware has its board data, the modem hangs (or,
+# with the pyxis board data, the phone powers off)
+blocklist ath10k_snoc.ko

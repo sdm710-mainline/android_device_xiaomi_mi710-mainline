@@ -12,7 +12,6 @@ qrtr-smd
 # automatically loaded by ueventd
 ath
 ath10k_core
-ath10k_snoc
 bluetooth
 btqca
 cfg80211
