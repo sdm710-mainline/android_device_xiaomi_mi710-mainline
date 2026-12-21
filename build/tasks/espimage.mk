@@ -4,6 +4,7 @@
 #
 
 ifeq ($(USES_DEVICE_XIAOMI_MI710_MAINLINE),true)
+ifeq ($(TARGET_MI710_USES_ESP),true)
 
 BOOTMGR_SHARED_LIBS_64_DIR := prebuilts/bootmgr/lib64
 BOOTMGR_TOOLS_64_EXEC_ENV := $(BOOTMGR_SHARED_LIBS_64_DIR)/ld-linux-x86-64.so.2 --library-path $(BOOTMGR_SHARED_LIBS_64_DIR)
@@ -79,4 +80,5 @@ espimage-nodeps:
 	@echo "make $(INSTALLED_MI710_ESPIMAGE_TARGET): ignoring dependencies"
 	$(call make-espimage-target)
 
+endif
 endif

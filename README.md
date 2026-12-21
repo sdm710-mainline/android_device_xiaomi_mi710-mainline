@@ -5,6 +5,10 @@
 1. Erase dtbo partition: `fastboot erase dtbo`
 2. Flash the appropriate U-Boot build from [here](prebuilts) to boot partition.
 
+This applies to devices that keep `TARGET_MI710_USES_ESP` at its
+default, `true`. A device that sets it to `false` boots from the stock
+bootloader instead; its own README has the steps.
+
 ## Flashing
 
 - Flash the built images from fastbootd in the recovery built from this

@@ -30,6 +30,8 @@ BOARD_BOOT_HEADER_VERSION := 2
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 TARGET_BOOTLOADER_BOARD_NAME := sdm710
+# U-Boot boots GRUB from an ESP on cust; set to false to boot from ABL
+TARGET_MI710_USES_ESP ?= true
 
 # Fastboot
 TARGET_BOARD_FASTBOOT_INFO_FILE := $(COMMON_PATH)/misc/fastboot-info.txt
