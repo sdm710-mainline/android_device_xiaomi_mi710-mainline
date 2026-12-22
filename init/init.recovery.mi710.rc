@@ -5,14 +5,7 @@
 
 on early-init
     setprop ro.adb.secure.recovery 0
-    # Keep recovery from starting with its class, see the trigger below
     stop recovery
 
 on boot
     setprop sys.usb.config adb
-
-# recovery switches USB to "none" and back when sys.usb.state differs
-# from the config it wants, and a second USB initialization hangs the
-# device. Start it once adb is up, so it skips that switch.
-on property:sys.usb.state=adb
-    start recovery
