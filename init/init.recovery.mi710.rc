@@ -2,10 +2,3 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
-
-on early-init
-    setprop ro.adb.secure.recovery 0
-    stop recovery
-
-on boot
-    setprop sys.usb.config adb
