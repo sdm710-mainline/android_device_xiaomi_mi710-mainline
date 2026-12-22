@@ -5,14 +5,15 @@
 1. Erase dtbo partition: `fastboot erase dtbo`
 2. Flash the appropriate U-Boot build from [here](prebuilts) to boot partition.
 
-## Notes regarding USB
+## Flashing
 
-Due to an issue with USB in the mainline kernel, the device appears to hang on the second USB insertion.
-
-Therefore:
-
-- Please flash the build by flashing the built images via fastbootd mode in Android recovery with downstream kernel. Flashing via in Android recovery with mainline kernel may NOT work. Flashing the OTA package in Android recovery with downstream kernel will NOT work, due to lack of some recently required userspace APIs in the kernel.
-- When booting the recovery image built from this device tree, it will NOT enter recovery mode by default. This is because of we want a usable ADB interface at least. To start recovery mode, run the ADB command `adb shell start recovery`.
+- Flash the built images from fastbootd in the recovery built from this
+  device tree (`adb reboot fastboot`), or all of them with
+  `fastboot flashall`.
+- Installing the OTA package from a recovery with the downstream kernel
+  does not work: that kernel lacks userspace APIs the build needs.
+- adb in recovery needs authorization, as on other LineageOS devices.
+  Choose "Enable ADB" in the recovery menu to use it without.
 
 ## Additional repositories required to build
 
