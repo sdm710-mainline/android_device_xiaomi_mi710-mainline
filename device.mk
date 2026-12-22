@@ -11,6 +11,13 @@ $(call inherit-product, device/mainline/qcom-common/mainline_qcom-common.mk)
 # Bootanimation
 TARGET_BOOTANIMATION_HALF_RES := true
 
+# Charger
+# Reboot on the power key instead of continuing from charger mode into
+# Android: on that path usbd exits (ro.bootmode stays charger) and adb
+# does not come up.
+PRODUCT_ODM_PROPERTIES += \
+    ro.enable_boot_charger_mode=0
+
 # Dalvik heap
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 

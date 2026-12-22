@@ -5,6 +5,12 @@
 
 import /vendor/etc/init/hw/init.mainline.qcom.rc
 
+# Charger mode
+# The charger UI starts before dlkm_loader_mainline has loaded the panel
+# driver, and gr_init fails. Restart it once the modules are in.
+on property:vendor.dlkm.modules.ready=true && property:ro.bootmode=charger
+    restart vendor.charger
+
 # Kernel module loading
 on post-fs
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules --all=/vendor/etc/modules.load.normal
