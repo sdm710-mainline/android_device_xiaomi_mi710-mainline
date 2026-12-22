@@ -7,7 +7,9 @@
 
 This applies to devices that keep `TARGET_MI710_USES_ESP` at its
 default, `true`. A device that sets it to `false` boots from the stock
-bootloader instead; its own README has the steps.
+bootloader instead; its own README has the steps. Without the ESP,
+`super` spans `cust` too, so `fastboot flashall` on a phone with the
+other layout needs `fastboot wipe-super super_empty.img` first.
 
 ## Flashing
 

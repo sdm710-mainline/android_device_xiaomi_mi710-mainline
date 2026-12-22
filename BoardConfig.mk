@@ -30,7 +30,8 @@ BOARD_BOOT_HEADER_VERSION := 2
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 TARGET_BOOTLOADER_BOARD_NAME := sdm710
-# U-Boot boots GRUB from an ESP on cust; set to false to boot from ABL
+# U-Boot boots GRUB from an ESP on cust. Set to false before including
+# this file to boot from ABL; super then spans cust as well.
 TARGET_MI710_USES_ESP ?= true
 
 # Fastboot
@@ -100,6 +101,12 @@ BOARD_SUPER_PARTITION_BLOCK_DEVICES := system vendor
 BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 3758096384
 BOARD_SUPER_PARTITION_VENDOR_DEVICE_SIZE := 1610612736
 BOARD_SUPER_PARTITION_METADATA_DEVICE := system
+
+# Without the ESP, cust is free and super spans it, as on LineageOS
+ifneq ($(TARGET_MI710_USES_ESP),true)
+BOARD_SUPER_PARTITION_BLOCK_DEVICES += cust
+BOARD_SUPER_PARTITION_CUST_DEVICE_SIZE := 1073741824
+endif
 
 # Partitions - reserved size
 -include vendor/lineage/config/BoardConfigReservedSize.mk
