@@ -5,6 +5,11 @@
 
 COMMON_PATH := device/xiaomi/mi710-mainline
 
+# Security
+# The QSEE keymaster and gatekeeper (HIDL) replace the software ones,
+# which the common options pick unless this is set before they are read
+TARGET_SUPPORTS_HARDWARE_BACKED_SECURITY := true
+
 # Inherit from mainline/qcom-common
 $(call inherit-product, device/mainline/qcom-common/mainline_qcom-common.mk)
 
@@ -28,7 +33,11 @@ TARGET_SUPPORTS_SUSPEND ?= false
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 # HIDL
+# The keymaster and gatekeeper HALs are HIDL
+PRODUCT_HIDL_ENABLED := true
+
 PRODUCT_PACKAGES += \
+    hwservicemanager \
     vndservicemanager
 
 # Images

@@ -124,6 +124,10 @@ TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/fstab/fstab.mi710
 # Releasetools
 TARGET_RELEASETOOLS_EXTENSIONS := $(COMMON_PATH)/misc
 
+# SELinux
+BOARD_VENDOR_SEPOLICY_DIRS += \
+    $(COMMON_PATH)/sepolicy/vendor
+
 # VINTF
 DEVICE_MANIFEST_FILE := \
     $(COMMON_PATH)/vintf/manifest.xml

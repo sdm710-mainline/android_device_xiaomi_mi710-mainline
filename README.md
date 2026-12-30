@@ -20,6 +20,11 @@ other layout needs `fastboot wipe-super super_empty.img` first.
   does not work: that kernel lacks userspace APIs the build needs.
 - adb in recovery needs authorization, as on other LineageOS devices.
   Choose "Enable ADB" in the recovery menu to use it without.
+- Keys and the lock screen credential made by the software KeyMint and
+  gatekeeper of an older build do not work with the QSEE keymaster and
+  gatekeeper. Wipe userdata (`fastboot -w`) when moving from such a
+  build; without it system_server restarts in a loop on
+  `INVALID_KEY_BLOB`.
 
 ## Additional repositories required to build
 
